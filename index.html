@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metal Fabrication Price Calculator</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="app.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Theme Toggle -->
+        <header class="app-header" role="banner">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon" aria-hidden="true">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MetalFab Pro</h1>
+                        <p>Smart Pricing Calculator</p>
+                    </div>
+                </div>
+                <div class="header-actions" role="group" aria-label="Display controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                        <i class="fas fa-sun" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-wrap">
+            <div class="progress-container" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-label="Quote progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-steps" aria-hidden="true">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span class="step-label">Material</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span class="step-label">Dimensions</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span class="step-label">Design</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <span class="step-label">Shipping</span>
+                    </div>
+                    <div class="step" data-step="5">
+                        <div class="step-number">5</div>
+                        <span class="step-label">Estimate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Calculator Form -->
+        <div class="calculator-container">
+            <form id="calculatorForm" class="calculator-form" aria-labelledby="formTitle">
+                
+                <!-- Step 1: Material Selection -->
+                <div class="form-step active" data-step="1" aria-describedby="materialHelp">
+                    <div class="step-header">
+                        <h2 id="formTitle"><i class="fas fa-layer-group"></i> Choose Your Material</h2>
+                        <p id="materialHelp">Select the material type for your fabrication project</p>
+                    </div>
+                    
+                    <div class="material-grid">
+                        <div class="material-category">
+                            <h3>Stainless Steel</h3>
+                            <div class="material-options" role="radiogroup" aria-label="Stainless Steel">
+                                <label class="material-card" data-material="304" data-density="0.289" data-cost="1.66">
+                                    <input type="radio" name="material" value="304" required aria-label="304 Stainless $1.66 per pound">
+                                    <div class="card-content">
+                                        <div class="material-name">304 Stainless</div>
+                                        <div class="material-price">$1.66/lb</div>
+                                        <div class="material-desc">Most common grade</div>
+                                    </div>
+                                </label>
+                                <label class="material-card" data-material="316" data-density="0.289" data-cost="3.65">
+                                    <input type="radio" name="material" value="316" aria-label="316 Stainless $3.65 per pound">
+                                    <div class="card-content">
+                                        <div class="material-name">316 Stainless</div>
+                                        <div class="material-price">$3.65/lb</div>
+                                        <div class="material-desc">Marine grade</div>
+                                    </div>
+                                </label>
+                                <label class="material-card" data-material="316L" data-density="0.289" data-cost="3.45">
+                                    <input type="radio" name="material" value="316L" aria-label="316L Stainless $3.45 per pound">
+                                    <div class="card-content">
+                                        <div class="material-name">316L Stainless</div>
+                                        <div class="material-price">$3.45/lb</div>
+                                        <div class="material-desc">Low carbon</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="material-category">
+                            <h3>Aluminum</h3>
+                            <div class="material-options" role="radiogroup" aria-label="Aluminum">
+                                <label class="material-card" data-material="6061" data-density="0.098" data-cost="0.87">
+                                    <input type="radio" name="material" value="6061" aria-label="6061 Aluminum $0.87 per pound">
+                                    <div class="card-content">
+                                        <div class="material-name">6061 Aluminum</div>
+                                        <div class="material-price">$0.87/lb</div>
+                                        <div class="material-desc">General purpose</div>
+                                    </div>
+                                </label>
+                                <label class="material-card" data-material="5052" data-density="0.098" data-cost="1.33">
+                                    <input type="radio" name="material" value="5052" aria-label="5052 Aluminum $1.33 per pound">
+                                    <div class="card-content">
+                                        <div class="material-name">5052 Aluminum</div>
+                                        <div class="material-price">$1.33/lb</div>
+                                        <div class="material-desc">Marine grade</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="material-category">
+                            <h3>Specialty Metals</h3>
+                            <div class="material-options" role="radiogroup" aria-label="Specialty Metals">
+                                <label class="material-card" data-material="titanium" data-density="0.163" data-cost="10.50">
+                                    <input type="radio" name="material" value="titanium" aria-label="Titanium 6Al4V $10.50 per pound">
+                                    <div class="card-content">
+                                        <div class="material-name">Titanium 6Al4V</div>
+                                        <div class="material-price">$10.50/lb</div>
+                                        <div class="material-desc">Aerospace grade</div>
+                                    </div>
+                                </label>
+                                <label class="material-card" data-material="copper110" data-density="0.323" data-cost="3.30">
+                                    <input type="radio" name="material" value="copper110" aria-label="Copper 110 $3.30 per pound">
+                                    <div class="card-content">
+                                        <div class="material-name">Copper 110</div>
+                                        <div class="material-price">$3.30/lb</div>
+                                        <div class="material-desc">Electrical grade</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button type="button" class="btn-next" onclick="nextStep()">
+                            Next: Dimensions <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Dimensions -->
+                <div class="form-step" data-step="2" aria-describedby="dimensionsHelp">
+                    <div class="step-header">
+                        <h2><i class="fas fa-vector-square"></i> Define Dimensions</h2>
+                        <p id="dimensionsHelp">Enter thickness, length, and width for your project</p>
+                    </div>
+                    
+                    <div class="dimensions-panel">
+                        <div class="dimensions-grid">
+                            <div class="dimension-input">
+                                <label for="thickness">Thickness</label>
+                                <div class="thickness-input">
+                                    <input type="number" id="thickness" step="0.001" min="0.001" placeholder="0.125" required aria-label="Thickness in inches">
+                                    <span class="unit">inches</span>
+                                </div>
+                                <div class="quick-thickness">
+                                    <button type="button" data-thickness="0.02" class="quick-btn">Thin (0.02")</button>
+                                    <button type="button" data-thickness="0.0625" class="quick-btn">Standard (0.0625")</button>
+                                    <button type="button" data-thickness="0.125" class="quick-btn">Plate (0.125")</button>
+                                    <button type="button" data-thickness="0.25" class="quick-btn">Heavy (0.25")</button>
+                                </div>
+                            </div>
+                            <div class="dimension-input">
+                                <label for="length">Length</label>
+                                <input type="number" id="length" step="0.1" min="0.1" placeholder="48" required>
+                            </div>
+                            <div class="dimension-input">
+                                <label for="width">Width</label>
+                                <input type="number" id="width" step="0.1" min="0.1" placeholder="24" required>
+                            </div>
+                        </div>
+                        <div class="unit-toggle" role="group" aria-label="Unit toggle">
+                            <button type="button" class="unit-btn active" data-unit="inches">Inches</button>
+                            <button type="button" class="unit-btn" data-unit="mm">Millimeters</button>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button type="button" class="btn-prev" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn-next" onclick="nextStep()">
+                            Next: Design <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Design Requirements -->
+                <div class="form-step" data-step="3" aria-describedby="designHelp">
+                    <div class="step-header">
+                        <h2><i class="fas fa-drafting-compass"></i> Design Requirements</h2>
+                        <p id="designHelp">Upload your CAD files (optional) and select an optional surface finish</p>
+                    </div>
+                    
+                    <div class="design-upload">
+                        <label for="designFiles">Upload CAD Files (optional)</label>
+                        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload CAD files by drag and drop or click">
+                            <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+                            <div class="dz-title">Drag & drop CAD files here</div>
+                            <div class="dz-sub">or click to browse</div>
+                            <div class="dz-accept">Accepted: .sldprt .sldasm .slddrw .step .stp .iges .igs .x_t .x_b .stl .dxf .dwg .zip</div>
+                        </div>
+                        <input type="file" id="designFiles" name="designFiles" multiple style="display:none" accept=".sldprt,.sldasm,.slddrw,.step,.stp,.iges,.igs,.x_t,.x_b,.stl,.dxf,.dwg,.zip">
+                        <ul id="designFileList" class="file-list" aria-live="polite"></ul>
+                    </div>
+
+                    <div class="finish-options" role="radiogroup" aria-label="Finish options">
+                        <label class="finish-card" data-finish="none" data-cost="0">
+                            <input type="radio" name="finish" value="" checked aria-label="No finish">
+                            <div class="card-content">
+                                <div class="finish-icon"><i class="fas fa-times"></i></div>
+                                <div class="finish-name">No Finish</div>
+                                <div class="finish-price">$0/sq ft</div>
+                            </div>
+                        </label>
+                        
+                        <label class="finish-card" data-finish="powder_coat" data-cost="15">
+                            <input type="radio" name="finish" value="powder_coat" aria-label="Powder coating $15 per square foot">
+                            <div class="card-content">
+                                <div class="finish-icon"><i class="fas fa-spray-can"></i></div>
+                                <div class="finish-name">Powder Coating</div>
+                                <div class="finish-price">$15/sq ft</div>
+                            </div>
+                        </label>
+                        
+                        <label class="finish-card" data-finish="anodize" data-cost="8">
+                            <input type="radio" name="finish" value="anodize" aria-label="Anodizing $8 per square foot">
+                            <div class="card-content">
+                                <div class="finish-icon"><i class="fas fa-bolt"></i></div>
+                                <div class="finish-name">Anodizing</div>
+                                <div class="finish-price">$8/sq ft</div>
+                            </div>
+                        </label>
+                        
+                        <label class="finish-card" data-finish="chrome" data-cost="25">
+                            <input type="radio" name="finish" value="chrome" aria-label="Chrome plating $25 per square foot">
+                            <div class="card-content">
+                                <div class="finish-icon"><i class="fas fa-shield-alt"></i></div>
+                                <div class="finish-name">Chrome Plating</div>
+                                <div class="finish-price">$25/sq ft</div>
+                            </div>
+                        </label>
+                        
+                        <label class="finish-card" data-finish="custom" data-cost="0">
+                            <input type="radio" name="finish" value="custom" aria-label="Custom finish">
+                            <div class="card-content">
+                                <div class="finish-icon"><i class="fas fa-cog"></i></div>
+                                <div class="finish-name">Custom Finish</div>
+                                <div class="finish-price">Custom pricing</div>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="custom-finish" id="customFinishGroup" style="display: none;">
+                        <div class="custom-finish-input">
+                            <label for="customFinishCost">Custom Finish Cost ($/sq ft)</label>
+                            <input type="number" id="customFinishCost" step="0.01" min="0" placeholder="10">
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button type="button" class="btn-prev" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn-next" onclick="nextStep()">
+                            Next: Shipping <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Shipping -->
+                <div class="form-step" data-step="4" aria-describedby="shippingHelp">
+                    <div class="step-header">
+                        <h2><i class="fas fa-truck"></i> Shipping Information</h2>
+                        <p id="shippingHelp">Tell us where to deliver your project</p>
+                    </div>
+                    
+                    <div class="shipping-section">
+                        <div class="shipping-type" role="radiogroup" aria-label="Shipping method">
+                            <label class="shipping-card" data-shipping="local">
+                                <input type="radio" name="shippingType" value="local" aria-label="Local pickup">
+                                <div class="card-content">
+                                    <div class="shipping-icon"><i class="fas fa-store"></i></div>
+                                    <div class="shipping-name">Local Pickup</div>
+                                    <div class="shipping-price">No Charge</div>
+                                </div>
+                            </label>
+                            
+                            <label class="shipping-card" data-shipping="flatbed">
+                                <input type="radio" name="shippingType" value="flatbed" checked aria-label="Flatbed shipping $2.50 per mile">
+                                <div class="card-content">
+                                    <div class="shipping-icon"><i class="fas fa-truck"></i></div>
+                                    <div class="shipping-name">Flatbed Shipping</div>
+                                    <div class="shipping-price">$2.50/mile</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="shipping-details" id="shippingDetails">
+                            <div class="shipping-inputs">
+                                <div class="input-group">
+                                    <label for="distance">Distance (miles)</label>
+                                    <input type="number" id="distance" step="1" min="1" placeholder="100" aria-label="Shipping distance in miles">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button type="button" class="btn-prev" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn-next" onclick="nextStep()">
+                            Next: Estimate <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Estimate Results -->
+                <div class="form-step" data-step="5" aria-live="polite">
+                    <div class="step-header">
+                        <h2><i class="fas fa-chart-line"></i> Your Price Estimate</h2>
+                        <p>Here is your detailed pricing breakdown</p>
+                    </div>
+                    
+                    <div class="results-section">
+                        <div class="results-header">
+                            <h3>Price Breakdown</h3>
+                            <div class="results-actions">
+                                <button type="button" id="exportBtn" class="btn-export">
+                                    <i class="fas fa-download"></i> Export Estimate
+                                </button>
+                                <button type="button" id="resetBtn" class="btn-reset">
+                                    <i class="fas fa-redo"></i> Start Over
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="results-content">
+                            <div class="cost-breakdown">
+                                <div class="cost-item">
+                                    <span class="cost-label">Material Cost</span>
+                                    <span class="cost-value" id="materialCost">$0.00</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span class="cost-label">Finish Cost</span>
+                                    <span class="cost-value" id="finishCost">$0.00</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span class="cost-label">Labor Cost</span>
+                                    <span class="cost-value" id="laborCost">$0.00</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span class="cost-label">Shipping Cost</span>
+                                    <span class="cost-value" id="shippingCost">$0.00</span>
+                                </div>
+                                <div class="cost-item subtotal">
+                                    <span class="cost-label">Subtotal</span>
+                                    <span class="cost-value" id="subtotal">$0.00</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span class="cost-label">Markup (15%)</span>
+                                    <span class="cost-value" id="markupAmount">$0.00</span>
+                                </div>
+                                <div class="cost-item total">
+                                    <span class="cost-label">Total Cost</span>
+                                    <span class="cost-value" id="totalCost">$0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="project-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Weight</span>
+                                    <span class="detail-value" id="weight">0 lbs</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Surface Area</span>
+                                    <span class="detail-value" id="surfaceArea">0 sq ft</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Volume</span>
+                                    <span class="detail-value" id="volume">0 cu in</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Estimated Labor</span>
+                                    <span class="detail-value" id="laborHours">0 hours</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button type="button" class="btn-prev" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" id="openQuoteModalBtn" class="btn-primary">
+                            Quote My Project <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Quote Modal -->
+        <div id="quoteModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+            <div class="modal-backdrop" data-close></div>
+            <div class="modal-dialog" role="document">
+                <button type="button" class="modal-close" aria-label="Close" data-close>
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-content">
+                    <div class="modal-view modal-form-view" id="quoteFormView">
+                        <h3 id="quoteTitle">Request a Detailed Quote</h3>
+                        <p class="modal-sub">Enter your contact details and we’ll email a formal quote within 1 business day.</p>
+                        <form id="quoteForm">
+                            <div class="form-grid">
+                                <div class="input-group"><label for="qName">Full Name</label><input id="qName" name="name" type="text" placeholder="Jane Smith" required></div>
+                                <div class="input-group"><label for="qEmail">Email</label><input id="qEmail" name="email" type="email" placeholder="jane@example.com" required></div>
+                                <div class="input-group"><label for="qCompany">Company</label><input id="qCompany" name="company" type="text" placeholder="Acme Fabrication"></div>
+                                <div class="input-group"><label for="qPhone">Phone</label><input id="qPhone" name="phone" type="tel" placeholder="(555) 555-5555"></div>
+                            </div>
+                            <div class="modal-actions">
+                                <button type="button" class="btn-reset" data-close>Cancel</button>
+                                <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Submit Request</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-view modal-success-view" id="quoteSuccessView" hidden>
+                        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3>Quote request submitted</h3>
+                        <p>Thanks! Please check your email for a detailed and accurate quote within 1 business day.</p>
+                        <div class="modal-actions">
+                            <button type="button" class="btn-primary" data-close>Back to Estimate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
